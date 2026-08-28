@@ -4,7 +4,8 @@
 * Guardar un producto y agregarlo a la despensa personal.  
 * Escribir notas privadas sobre los productos guardados
 
-### Acá va el diagrama UML
+### 
+<img width="1500" height="933" alt="TP3Desarrollo" src="https://github.com/user-attachments/assets/9c2373f1-bf9c-4690-8c5e-9e2bcd6d9df8" />
 
 ### Invariantes
 * Cada ítem de despensa pertenece a un único usuario estándar.  
