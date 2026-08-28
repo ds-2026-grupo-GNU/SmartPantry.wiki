@@ -1,0 +1,12 @@
+### Operaciones principales
+* Configurar preferencias alimentarias y alérgenos a vigilar.  
+* Buscar información de un producto externo por código de barras o texto.  
+* Guardar un producto y agregarlo a la despensa personal.  
+* Escribir notas privadas sobre los productos guardados
+
+### Acá va el diagrama UML
+
+### Invariantes
+* Cada ítem de despensa pertenece a un único usuario estándar.  
+* Un producto se identifica de manera única por su código de barras externo.  
+* Las advertencias sobre alergias o nutrición se generan únicamente con información disponible en el envase, sin inventar datos. 
