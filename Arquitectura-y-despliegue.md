@@ -8,3 +8,5 @@
   * **EntityFrameworkCore:** Resuelve la persistencia en la base de datos.  
 * **Ventaja principal:** Ofrece una menor complejidad para desarrollar, probar y desplegar durante el cuatrimestre.  
 * **Riesgo principal:** Puede generar acoplamiento interno si el equipo no respeta las responsabilidades exclusivas de cada capa.
+<img width="1254" height="748" alt="Diagrama_De_Componentes" src="https://github.com/user-attachments/assets/a2e10248-680d-452d-a901-dcd36ca64cab" />
+Link de archivo editable: https://drive.google.com/file/d/1eDOoYcd2nFxKy6kVYZPwulDymznZBoQI/view?usp=drive_link
