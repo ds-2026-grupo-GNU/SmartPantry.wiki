@@ -1,0 +1,65 @@
+# Pruebas y cobertura
+
+## Estrategia
+
+- **Unitarias:** prueban reglas de dominio y casos de uso sin base de datos ni red. Los
+  AppServices se instancian directamente con repositorios falsos (NSubstitute) y un
+  `AbpLazyServiceProvider` mínimo que sólo resuelve las dependencias transversales de ABP
+  (usuario actual, generador de Ids, mapper y ejecutor LINQ).
+- **Integración:** usan SQLite en memoria, el host de pruebas de ABP y clientes externos
+  simulados. No requieren Internet.
+
+## Alcance y exclusiones de la cobertura
+
+La cobertura se mide **sólo** sobre el código propio de reglas y casos de uso de
+`SmartPantry.Domain` y `SmartPantry.Application`. El archivo `CodeCoverage.runsettings` de la
+raíz incluye esos dos ensamblados y excluye:
+
+- ensamblados de test;
+- DTOs y contratos sin lógica;
+- migraciones y código generado;
+- seeders, arranque, módulos, mapeos y configuración;
+- el código de ejemplo `Authors`/`Books` que trae la plantilla de ABP (no implementa reglas
+  del sistema).
+
+**Por qué:** la cátedra pide medir las reglas y casos de uso, no el andamiaje del framework ni
+los tipos de transporte. Excluir la plantilla evita inflar o ensuciar la métrica con código que
+no pertenece a la despensa.
+
+## Cómo reproducirla
+
+```bash
+dotnet test test/SmartPantry.Domain.Tests/SmartPantry.Domain.Tests.csproj \
+  --settings CodeCoverage.runsettings --collect:"Code Coverage;Format=Cobertura"
+
+dotnet test test/SmartPantry.Application.Tests/SmartPantry.Application.Tests.csproj \
+  --settings CodeCoverage.runsettings --collect:"Code Coverage;Format=Cobertura"
+```
+
+Cada corrida deja un informe Cobertura en `TestResults/`. Para consolidar sin promediar, se unen
+las líneas por archivo y número de línea (así no se duplican las de `Domain`, que aparecen en los
+dos informes) y se calcula:
+
+```
+100 × líneas cubiertas / líneas válidas
+```
+
+## Resultado de referencia
+
+- **810 / 866 líneas = 93,5 %**, por encima del mínimo exigido de 70 %.
+- Suite completa: 147 pruebas correctas (Domain 44, Application 47, EF Core 56).
+
+## Decisiones y porqué
+
+- **AppServices como unidades:** permite probar ramas y errores que la integración no siempre
+  cubre (producto inexistente, código duplicado, ítem ajeno, faltantes de datos) sin depender de
+  la base. La integración con SQLite sigue existiendo para persistencia y recorridos reales.
+- **Worker con un alcance falso:** se resuelven los repositorios y la unidad de trabajo desde un
+  proveedor de servicios de prueba. Así se verifica la orquestación (selección, una unidad de
+  trabajo por ítem, salteo de ítems inexistentes) sin login ni base.
+- **Idempotencia:** además de la prueba unitaria de `VencimientoManager`, la integración ejecuta el
+  procesamiento dos veces y comprueba que no se dupliquen advertencias ni escrituras.
+- **Acceso anónimo:** el arnés de integración de ABP usa `AddAlwaysAllowAuthorization`, por lo que
+  no puede simular un rechazo real de autorización. Se verifica el contrato de seguridad por
+  reflexión: los AppServices propios llevan `[Authorize]` (exigen usuario autenticado) y las
+  métricas exigen el permiso `SmartPantry.Metricas`. El rechazo efectivo lo aplica el host.

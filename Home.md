@@ -6,3 +6,4 @@ Documentación del Trabajo Práctico 03 de Desarrollo de Software.
 
 * [Modelo de dominio](Modelo-de-dominio)
 * [Arquitectura y despliegue](Arquitectura-y-despliegue)
+* [Pruebas y cobertura](Pruebas-y-cobertura)
