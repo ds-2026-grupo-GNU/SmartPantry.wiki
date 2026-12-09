@@ -46,8 +46,8 @@ dos informes) y se calcula:
 
 ## Resultado de referencia
 
-- **810 / 866 líneas = 93,5 %**, por encima del mínimo exigido de 70 %.
-- Suite completa: 147 pruebas correctas (Domain 44, Application 47, EF Core 56).
+- **821 / 877 líneas = 93,6 %**, por encima del mínimo exigido de 70 %.
+- Suite completa: 155 pruebas correctas (Domain 44, Application 49, EF Core 62).
 
 ## Decisiones y porqué
 
@@ -57,9 +57,16 @@ dos informes) y se calcula:
 - **Worker con un alcance falso:** se resuelven los repositorios y la unidad de trabajo desde un
   proveedor de servicios de prueba. Así se verifica la orquestación (selección, una unidad de
   trabajo por ítem, salteo de ítems inexistentes) sin login ni base.
-- **Idempotencia:** además de la prueba unitaria de `VencimientoManager`, la integración ejecuta el
-  procesamiento dos veces y comprueba que no se dupliquen advertencias ni escrituras.
-- **Acceso anónimo:** el arnés de integración de ABP usa `AddAlwaysAllowAuthorization`, por lo que
-  no puede simular un rechazo real de autorización. Se verifica el contrato de seguridad por
-  reflexión: los AppServices propios llevan `[Authorize]` (exigen usuario autenticado) y las
-  métricas exigen el permiso `SmartPantry.Metricas`. El rechazo efectivo lo aplica el host.
+- **Idempotencia:** además de la prueba unitaria de `VencimientoManager`, la integración resuelve
+  el `VencimientosWorker` real y lo ejecuta dos veces sobre un ítem próximo a vencer; comprueba que
+  queda una sola advertencia, con el mismo Id y la misma fecha de cálculo (RF-15).
+- **Acceso anónimo:** el arnés base de ABP usa `AddAlwaysAllowAuthorization` para simplificar las
+  pruebas funcionales. Para probar el rechazo real se creó el módulo `AccesoAnonimoTestModule`, que
+  restaura las implementaciones de autorización de ABP sobre una base SQLite en memoria, y un
+  principal anónimo temporal con `ICurrentPrincipalAccessor.Change`. Así se verifica que despensa,
+  notas, preferencias y productos responden `AbpAuthorizationException` sin usuario (RF-10/11/14).
+- **Autenticación en el AppService:** los casos de uso propios usan la política
+  `SmartPantry.UsuarioAutenticado` (`UsuarioAutenticadoRequirement`), que se evalúa en el
+  interceptor de ABP. No alcanza con el middleware HTTP: una llamada interna anónima tampoco
+  ejecuta la operación. La política se basa en el Id del usuario de ABP, porque el arnés de pruebas
+  crea identidades sin esquema de autenticación.
