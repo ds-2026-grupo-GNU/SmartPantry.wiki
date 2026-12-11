@@ -84,12 +84,15 @@ backend, iniciando sesión por la pantalla de login de ABP.
 
 Capturas:
 
-<img width="2560" height="1600" alt="usuario-comun-1-menu" src="https://github.com/user-attachments/assets/edb0dfcb-2bef-48d1-b341-c6b3055658a9" />
 menú del usuario común, sin Administración.
-<img width="2560" height="1600" alt="usuario-comun-2-identity-users" src="https://github.com/user-attachments/assets/8e431ce0-b525-40d5-8a9d-b0a588428711" /> 
+<img width="900" alt="usuario-comun-1-menu" src="https://github.com/user-attachments/assets/edb0dfcb-2bef-48d1-b341-c6b3055658a9" /> 
+
 pantalla 403 al intentar abrir `/identity/users`.
-<img width="2560" height="1600" alt="admin-2-identity-users" src="https://github.com/user-attachments/assets/de9777d2-21d0-4ae1-870a-7405d085433b" /> 
+<img width="900" alt="usuario-comun-2-identity-users" src="https://github.com/user-attachments/assets/8e431ce0-b525-40d5-8a9d-b0a588428711" />
+ 
 mantenimiento de usuarios visto por el administrador.
+<img width="900" alt="admin-2-identity-users" src="https://github.com/user-attachments/assets/de9777d2-21d0-4ae1-870a-7405d085433b" /> 
+
 
 ### Pendiente
 
