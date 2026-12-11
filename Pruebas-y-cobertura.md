@@ -46,8 +46,9 @@ dos informes) y se calcula:
 
 ## Resultado de referencia
 
-- **821 / 877 líneas = 93,6 %**, por encima del mínimo exigido de 70 %.
-- Suite completa: 157 pruebas correctas (Domain 44, Application 49, EF Core 64).
+- **889 / 946 líneas = 94,0 %**, por encima del mínimo exigido de 70 %.
+- Suite completa: 190 pruebas de backend correctas (Domain 62, Application 58, EF Core 70)
+  y 26 pruebas de frontend correctas.
 
 ## Decisiones y porqué
 
@@ -64,7 +65,7 @@ dos informes) y se calcula:
   pruebas funcionales. Para probar el rechazo real se creó el módulo `AccesoAnonimoTestModule`, que
   restaura las implementaciones de autorización de ABP sobre una base SQLite en memoria, y un
   principal anónimo temporal con `ICurrentPrincipalAccessor.Change`. Así se verifica que despensa,
-  notas, preferencias, productos y catálogo externo responden `AbpAuthorizationException` sin usuario (RF-05/06/10/11/14).
+  notas, preferencias, productos, catálogo externo y perfil responden `AbpAuthorizationException` sin usuario (RF-02/05/06/10/11/14).
 - **Autenticación en el AppService:** los casos de uso propios usan la política
   `SmartPantry.UsuarioAutenticado` (`UsuarioAutenticadoRequirement`), que se evalúa en el
   interceptor de ABP. No alcanza con el middleware HTTP: una llamada interna anónima tampoco
