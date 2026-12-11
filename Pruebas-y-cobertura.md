@@ -46,8 +46,8 @@ dos informes) y se calcula:
 
 ## Resultado de referencia
 
-- **889 / 946 líneas = 94,0 %**, por encima del mínimo exigido de 70 %.
-- Suite completa: 190 pruebas de backend correctas (Domain 62, Application 58, EF Core 70)
+- **897 / 954 líneas = 94,0 %**, por encima del mínimo exigido de 70 %.
+- Suite completa: 194 pruebas de backend correctas (Domain 64, Application 60, EF Core 70)
   y 26 pruebas de frontend correctas.
 
 ## Decisiones y porqué
