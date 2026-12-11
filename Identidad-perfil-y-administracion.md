@@ -71,10 +71,24 @@ con `SmartPantry.DbMigrator` según el README. Llamadas directas a la API con to
 ese header una llamada anónima recibe `401`. Sin ese header (por ejemplo, abriendo la URL en el
 navegador) ABP redirige a `/Account/Login` con `302`. En ningún caso devuelve datos.
 
+### Prueba visual en la UI (11/12/2026)
+
+Ejecutada con Playwright (Chromium) contra Angular (`ng serve`, `http://localhost:4200`) y el mismo
+backend, iniciando sesión por la pantalla de login de ABP.
+
+| Caso | Usuario | Resultado |
+| --- | --- | --- |
+| Menú lateral | `usuario.comun` | No aparece **Administración** ni ningún enlace a `/identity`. |
+| Abrir `/identity/users` escribiendo la URL | `usuario.comun` | ABP muestra **"[403] Tu no estás autorizado!"**; no se llama a `/api/identity/users`. |
+| Menú lateral y `/identity/users` | `admin` | Aparece **Administración → Gestión de identidades → Usuarios** y se listan los 3 usuarios (`GET /api/identity/users` → 200). |
+
+Capturas:
+
+- `usuario-comun-1-menu.png`: menú del usuario común, sin Administración.
+- `usuario-comun-2-identity-users.png`: pantalla 403 al intentar abrir `/identity/users`.
+- `admin-2-identity-users.png`: mantenimiento de usuarios visto por el administrador.
+
 ### Pendiente
 
-- **Prueba visual en la UI:** abrir `/identity` con `usuario.comun` desde Angular y confirmar que
-  no aparece el menú ni se puede entrar a la pantalla. Arriba quedó verificado el permiso que usan
-  el menú y la ruta (`AbpIdentity.Users = False`), pero la navegación en pantalla no se ejecutó.
 - **Bloqueo por intentos fallidos (lockout):** no se ejecutó; se verificó la deshabilitación de la
   cuenta (`isActive = false`).
